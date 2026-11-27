@@ -64,3 +64,8 @@
    Short_t         L1KBMTFSkimmed_s4Sector[5];   //[nL1KBMTFSkimmed]
    Short_t         L1KBMTFSkimmed_s4Bx[5];   //[nL1KBMTFSkimmed]
 
+   Int_t          L1KBMTFSkimmed_hwK;
+   Float_t        SkimmedL1Mu_pt;
+   //Short_t          L1KBMTFSkimmed_nStub;
+   //Short_t          L1KBMTFSkimmed_hwQual;
+

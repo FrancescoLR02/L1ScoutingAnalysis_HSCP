@@ -2,6 +2,23 @@
 #include "scheme_run_map_2025.h"
 #include "scheme_bx_map_2025.h"
 
+
+int GetMatchedIndex(float eta, float phi, int ncand, ROOT::VecOps::RVec<Float_t> &cand_eta, ROOT::VecOps::RVec<Float_t> &cand_phi, float maxdr){
+    int idx = 99;
+    float best_dr = maxdr;
+    TLorentzVector my_lep; my_lep.SetPtEtaPhiM(100.0, eta, phi, 0.105);
+    TLorentzVector tmp;
+    for (int k=0; k<ncand; ++k){
+        tmp.SetPtEtaPhiM(100.0, cand_eta[k], cand_phi[k], 0.105);
+        float dr = my_lep.DeltaR(tmp);
+        if (dr < best_dr){
+            best_dr = dr;
+            idx = k;
+        }
+    }
+    return idx;
+}
+
 int GetIndex_nostub(int rank, int ncand, ROOT::VecOps::RVec<Float_t> &LepCand_pt, ROOT::VecOps::RVec<Float_t> &LepCand_eta, ROOT::VecOps::RVec<Float_t> &LepCand_phi){
         int idxK1=99; int idxK2=99;
         TLorentzVector my_mu1; my_mu1.SetPtEtaPhiM(0.,0.,0.,0.);

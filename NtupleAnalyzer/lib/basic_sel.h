@@ -15,6 +15,8 @@ using namespace std;
 using namespace ROOT;
 using namespace ROOT::VecOps;
 
+int GetMatchedIndex(float eta, float phi, int ncand, ROOT::VecOps::RVec<Float_t> &cand_eta, ROOT::VecOps::RVec<Float_t> &cand_phi, float maxdr);
+
 int GetIndex_nostub(int rank, int ncand, ROOT::VecOps::RVec<Float_t> &LepCand_pt, ROOT::VecOps::RVec<Float_t> &LepCand_eta, ROOT::VecOps::RVec<Float_t> &LepCand_phi);
 
 int GetIndex(int rank, int ncand, ROOT::VecOps::RVec<Float_t> &LepCand_pt, ROOT::VecOps::RVec<Float_t> &LepCand_eta, ROOT::VecOps::RVec<Float_t> &LepCand_phi, ROOT::VecOps::RVec<Short_t> &nstub, ROOT::VecOps::RVec<Short_t> &bx1, ROOT::VecOps::RVec<Short_t> &bx2, ROOT::VecOps::RVec<Short_t> &bx3, ROOT::VecOps::RVec<Short_t> &bx4, ROOT::VecOps::RVec<Short_t> &LepCand_hwK);

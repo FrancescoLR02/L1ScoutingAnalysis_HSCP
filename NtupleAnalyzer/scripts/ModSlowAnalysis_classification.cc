@@ -85,6 +85,7 @@ int main(int argc, char** argv) {
    //hwK1.connect(arbre, "hwK1");
     //HwK2.connect(arbre, "HwK2");
     arbre->SetBranchAddress("hwK1", &hwK1);
+    //arbre->SetBranchAddress("hwK2", &hwK2);
     
 
     TH1D* h_qual_nstub2 = new TH1D("h_qual_nstub2","h_qual_nstub2",4,12,16); h_qual_nstub2->Sumw2();
@@ -111,17 +112,23 @@ int main(int argc, char** argv) {
    TH1D* h_hwKafter  = new TH1D("h_hwKafter","h_hwKafter",1000,-500,500);   h_hwKafter->Sumw2();
 
 
-   float bins_lowpt[] = {15,20,25,30,35};
+   float bins_lowpt[] = {15,20,25, 30,40, 50};
    int  binnum_lowpt = sizeof(bins_lowpt)/sizeof(Float_t) - 1;
 
-   float bins_mediumpt[] = {50,100,150,250,450,550};
+   float bins_mediumpt[] = {50, 100,  150, 200, 300, 400, 500};
    int  binnum_mediumpt = sizeof(bins_mediumpt)/sizeof(Float_t) - 1;
 
-   float bins_highpt[] = {150,250,350,450,550,650,750};
+   float bins_medium_highpt[] = {100,  150, 200, 300, 400, 500, 600};
+   int  binnum_medium_highpt = sizeof(bins_medium_highpt)/sizeof(Float_t) - 1;
+
+   float bins_highpt[] = {150, 200, 250, 300, 350, 450, 550, 650, 750};
    int  binnum_highpt = sizeof(bins_highpt)/sizeof(Float_t) - 1;
-   //
-   //float bins_highpt[] = {50,100,150,250,350,450,550};
-   //int  binnum_highpt = sizeof(bins_highpt)/sizeof(Float_t) - 1;
+
+   float bins_bx123[]            = {150, 250, 350, 450, 550};          
+   int  binnum_bx123 = sizeof(bins_bx123)/sizeof(Float_t) - 1;
+
+   float bins_merged[]            = {100, 200, 300, 500, 600};
+   int  binnum_merged = sizeof(bins_merged)/sizeof(Float_t) - 1;
 
 
    TH1D* h_stub4_bx1234 = new TH1D("h_stub4_bx1234", "h_stub4_bx1234", binnum_lowpt, bins_lowpt); h_stub4_bx1234->Sumw2();
@@ -133,25 +140,15 @@ int main(int argc, char** argv) {
    TH1D* h_stub4_bx1234_wrongU_fail = new TH1D("h_stub4_bx1234_wrongU_fail", "h_stub4_bx1234_wrongU_fail", binnum_lowpt, bins_lowpt); h_stub4_bx1234_wrongU_fail->Sumw2();
    TH1D* h_stub4_bx1234_wrongD_fail = new TH1D("h_stub4_bx1234_wrongD_fail", "h_stub4_bx1234_wrongD_fail", binnum_lowpt, bins_lowpt); h_stub4_bx1234_wrongD_fail->Sumw2();
 
-    TH1D* shape_stub4_bx1234_3120 = new TH1D("shape_stub4_bx1234_3120", "shape_stub4_bx1234_3120", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_3120->Sumw2();
-    TH1D* shape_stub4_bx1234_3201 = new TH1D("shape_stub4_bx1234_3201", "shape_stub4_bx1234_3201", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_3201->Sumw2();
-    TH1D* shape_stub4_bx1234_3102 = new TH1D("shape_stub4_bx1234_3102", "shape_stub4_bx1234_3102", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_3102->Sumw2();
-    TH1D* shape_stub4_bx1234_3012 = new TH1D("shape_stub4_bx1234_3012", "shape_stub4_bx1234_3012", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_3012->Sumw2();
-    TH1D* shape_stub4_bx1234_3021 = new TH1D("shape_stub4_bx1234_3021", "shape_stub4_bx1234_3021", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_3021->Sumw2();
-    TH1D* shape_stub4_bx1234_1230 = new TH1D("shape_stub4_bx1234_1230", "shape_stub4_bx1234_1230", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_1230->Sumw2();
-    TH1D* shape_stub4_bx1234_1320 = new TH1D("shape_stub4_bx1234_1320", "shape_stub4_bx1234_1320", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_1320->Sumw2();
-    TH1D* shape_stub4_bx1234_2130 = new TH1D("shape_stub4_bx1234_2130", "shape_stub4_bx1234_2130", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_2130->Sumw2();
-    TH1D* shape_stub4_bx1234_2310 = new TH1D("shape_stub4_bx1234_2310", "shape_stub4_bx1234_2310", binnum_lowpt, bins_lowpt); shape_stub4_bx1234_2310->Sumw2();
 
-
-   TH1D* h_stub3_bx124_slow = new TH1D("h_stub3_bx124_slow", "h_stub3_bx124_slow", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow->Sumw2();
-   TH1D* h_stub3_bx124_slow_wrong = new TH1D("h_stub3_bx124_slow_wrong", "h_stub3_bx124_slow_wrong", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow_wrong->Sumw2();
-   TH1D* h_stub3_bx124_slow_wrongU = new TH1D("h_stub3_bx124_slow_wrongU", "h_stub3_bx124_slow_wrongU", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow_wrongU->Sumw2();
-   TH1D* h_stub3_bx124_slow_wrongD = new TH1D("h_stub3_bx124_slow_wrongD", "h_stub3_bx124_slow_wrongD", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow_wrongD->Sumw2();
-   TH1D* h_stub3_bx124_slow_fail = new TH1D("h_stub3_bx124_slow_fail", "h_stub3_bx124_slow_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow_fail->Sumw2();
-   TH1D* h_stub3_bx124_slow_wrong_fail = new TH1D("h_stub3_bx124_slow_wrong_fail", "h_stub3_bx124_slow_wrong_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow_wrong_fail->Sumw2();
-   TH1D* h_stub3_bx124_slow_wrongU_fail = new TH1D("h_stub3_bx124_slow_wrongU_fail", "h_stub3_bx124_slow_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow_wrongU_fail->Sumw2();
-   TH1D* h_stub3_bx124_slow_wrongD_fail = new TH1D("h_stub3_bx124_slow_wrongD_fail", "h_stub3_bx124_slow_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_slow_wrongD_fail->Sumw2();
+   TH1D* h_stub3_bx124_slow = new TH1D("h_stub3_bx124_slow", "h_stub3_bx124_slow", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow->Sumw2();
+   TH1D* h_stub3_bx124_slow_wrong = new TH1D("h_stub3_bx124_slow_wrong", "h_stub3_bx124_slow_wrong", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow_wrong->Sumw2();
+   TH1D* h_stub3_bx124_slow_wrongU = new TH1D("h_stub3_bx124_slow_wrongU", "h_stub3_bx124_slow_wrongU", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow_wrongU->Sumw2();
+   TH1D* h_stub3_bx124_slow_wrongD = new TH1D("h_stub3_bx124_slow_wrongD", "h_stub3_bx124_slow_wrongD", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow_wrongD->Sumw2();
+   TH1D* h_stub3_bx124_slow_fail = new TH1D("h_stub3_bx124_slow_fail", "h_stub3_bx124_slow_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow_fail->Sumw2();
+   TH1D* h_stub3_bx124_slow_wrong_fail = new TH1D("h_stub3_bx124_slow_wrong_fail", "h_stub3_bx124_slow_wrong_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow_wrong_fail->Sumw2();
+   TH1D* h_stub3_bx124_slow_wrongU_fail = new TH1D("h_stub3_bx124_slow_wrongU_fail", "h_stub3_bx124_slow_wrongU_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow_wrongU_fail->Sumw2();
+   TH1D* h_stub3_bx124_slow_wrongD_fail = new TH1D("h_stub3_bx124_slow_wrongD_fail", "h_stub3_bx124_slow_wrongD_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx124_slow_wrongD_fail->Sumw2();
 
    TH1D* h_stub3_bx124_fast = new TH1D("h_stub3_bx124_fast", "h_stub3_bx124_fast", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_fast->Sumw2();
    TH1D* h_stub3_bx124_fast_wrong = new TH1D("h_stub3_bx124_fast_wrong", "h_stub3_bx124_fast_wrong", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_fast_wrong->Sumw2();
@@ -162,33 +159,35 @@ int main(int argc, char** argv) {
    TH1D* h_stub3_bx124_fast_wrongU_fail = new TH1D("h_stub3_bx124_fast_wrongU_fail", "h_stub3_bx124_fast_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_fast_wrongU_fail->Sumw2();
    TH1D* h_stub3_bx124_fast_wrongD_fail = new TH1D("h_stub3_bx124_fast_wrongD_fail", "h_stub3_bx124_fast_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx124_fast_wrongD_fail->Sumw2();
 
-   TH1D* h_stub3_bx123_slow = new TH1D("h_stub3_bx123_slow", "h_stub3_bx123_slow", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow->Sumw2();
-   TH1D* h_stub3_bx123_slow_wrong = new TH1D("h_stub3_bx123_slow_wrong", "h_stub3_bx123_slow_wrong", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow_wrong->Sumw2();
-   TH1D* h_stub3_bx123_slow_wrongU = new TH1D("h_stub3_bx123_slow_wrongU", "h_stub3_bx123_slow_wrongU", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow_wrongU->Sumw2();
-   TH1D* h_stub3_bx123_slow_wrongD = new TH1D("h_stub3_bx123_slow_wrongD", "h_stub3_bx123_slow_wrongD", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow_wrongD->Sumw2();
-   TH1D* h_stub3_bx123_slow_fail = new TH1D("h_stub3_bx123_slow_fail", "h_stub3_bx123_slow_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow_fail->Sumw2();
-   TH1D* h_stub3_bx123_slow_wrong_fail = new TH1D("h_stub3_bx123_slow_wrong_fail", "h_stub3_bx123_slow_wrong_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow_wrong_fail->Sumw2();
-   TH1D* h_stub3_bx123_slow_wrongU_fail = new TH1D("h_stub3_bx123_slow_wrongU_fail", "h_stub3_bx123_slow_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow_wrongU_fail->Sumw2();
-   TH1D* h_stub3_bx123_slow_wrongD_fail = new TH1D("h_stub3_bx123_slow_wrongD_fail", "h_stub3_bx123_slow_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_slow_wrongD_fail->Sumw2();
+   TH1D* h_stub3_bx123_slow = new TH1D("h_stub3_bx123_slow", "h_stub3_bx123_slow", binnum_bx123, bins_bx123); h_stub3_bx123_slow->Sumw2();
+   TH1D* h_stub3_bx123_slow_wrong = new TH1D("h_stub3_bx123_slow_wrong", "h_stub3_bx123_slow_wrong", binnum_bx123, bins_bx123); h_stub3_bx123_slow_wrong->Sumw2();
+   TH1D* h_stub3_bx123_slow_wrongU = new TH1D("h_stub3_bx123_slow_wrongU", "h_stub3_bx123_slow_wrongU", binnum_bx123, bins_bx123); h_stub3_bx123_slow_wrongU->Sumw2();
+   TH1D* h_stub3_bx123_slow_wrongD = new TH1D("h_stub3_bx123_slow_wrongD", "h_stub3_bx123_slow_wrongD", binnum_bx123, bins_bx123); h_stub3_bx123_slow_wrongD->Sumw2();
+   TH1D* h_stub3_bx123_slow_fail = new TH1D("h_stub3_bx123_slow_fail", "h_stub3_bx123_slow_fail", binnum_bx123, bins_bx123); h_stub3_bx123_slow_fail->Sumw2();
+   TH1D* h_stub3_bx123_slow_wrong_fail = new TH1D("h_stub3_bx123_slow_wrong_fail", "h_stub3_bx123_slow_wrong_fail", binnum_bx123, bins_bx123); h_stub3_bx123_slow_wrong_fail->Sumw2();
+   TH1D* h_stub3_bx123_slow_wrongU_fail = new TH1D("h_stub3_bx123_slow_wrongU_fail", "h_stub3_bx123_slow_wrongU_fail", binnum_bx123, bins_bx123); h_stub3_bx123_slow_wrongU_fail->Sumw2();
+   TH1D* h_stub3_bx123_slow_wrongD_fail = new TH1D("h_stub3_bx123_slow_wrongD_fail", "h_stub3_bx123_slow_wrongD_fail", binnum_bx123, bins_bx123); h_stub3_bx123_slow_wrongD_fail->Sumw2();
 
-   TH1D* h_stub3_bx123_fast = new TH1D("h_stub3_bx123_fast", "h_stub3_bx123_fast", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast->Sumw2();
-   TH1D* h_stub3_bx123_fast_wrong = new TH1D("h_stub3_bx123_fast_wrong", "h_stub3_bx123_fast_wrong", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast_wrong->Sumw2();
-   TH1D* h_stub3_bx123_fast_wrongU = new TH1D("h_stub3_bx123_fast_wrongU", "h_stub3_bx123_fast_wrongU", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast_wrongU->Sumw2();
-   TH1D* h_stub3_bx123_fast_wrongD = new TH1D("h_stub3_bx123_fast_wrongD", "h_stub3_bx123_fast_wrongD", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast_wrongD->Sumw2();
-   TH1D* h_stub3_bx123_fast_fail = new TH1D("h_stub3_bx123_fast_fail", "h_stub3_bx123_fast_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast_fail->Sumw2();
-   TH1D* h_stub3_bx123_fast_wrong_fail = new TH1D("h_stub3_bx123_fast_wrong_fail", "h_stub3_bx123_fast_wrong_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast_wrong_fail->Sumw2();
-   TH1D* h_stub3_bx123_fast_wrongU_fail = new TH1D("h_stub3_bx123_fast_wrongU_fail", "h_stub3_bx123_fast_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast_wrongU_fail->Sumw2();
-   TH1D* h_stub3_bx123_fast_wrongD_fail = new TH1D("h_stub3_bx123_fast_wrongD_fail", "h_stub3_bx123_fast_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx123_fast_wrongD_fail->Sumw2();
+   
+   TH1D* h_stub3_bx123_fast = new TH1D("h_stub3_bx123_fast", "h_stub3_bx123_fast", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast->Sumw2();
+   TH1D* h_stub3_bx123_fast_wrong = new TH1D("h_stub3_bx123_fast_wrong", "h_stub3_bx123_fast_wrong", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast_wrong->Sumw2();
+   TH1D* h_stub3_bx123_fast_wrongU = new TH1D("h_stub3_bx123_fast_wrongU", "h_stub3_bx123_fast_wrongU", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast_wrongU->Sumw2();
+   TH1D* h_stub3_bx123_fast_wrongD = new TH1D("h_stub3_bx123_fast_wrongD", "h_stub3_bx123_fast_wrongD", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast_wrongD->Sumw2();
+   TH1D* h_stub3_bx123_fast_fail = new TH1D("h_stub3_bx123_fast_fail", "h_stub3_bx123_fast_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast_fail->Sumw2();
+   TH1D* h_stub3_bx123_fast_wrong_fail = new TH1D("h_stub3_bx123_fast_wrong_fail", "h_stub3_bx123_fast_wrong_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast_wrong_fail->Sumw2();
+   TH1D* h_stub3_bx123_fast_wrongU_fail = new TH1D("h_stub3_bx123_fast_wrongU_fail", "h_stub3_bx123_fast_wrongU_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast_wrongU_fail->Sumw2();
+   TH1D* h_stub3_bx123_fast_wrongD_fail = new TH1D("h_stub3_bx123_fast_wrongD_fail", "h_stub3_bx123_fast_wrongD_fail", binnum_medium_highpt, bins_medium_highpt); h_stub3_bx123_fast_wrongD_fail->Sumw2();
 
-   TH1D* h_stub4_bx123 = new TH1D("h_stub4_bx123", "h_stub4_bx123", binnum_mediumpt, bins_mediumpt); h_stub4_bx123->Sumw2();
-   TH1D* h_stub4_bx123_wrong = new TH1D("h_stub4_bx123_wrong", "h_stub4_bx123_wrong", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_wrong->Sumw2();
-   TH1D* h_stub4_bx123_wrongU = new TH1D("h_stub4_bx123_wrongU", "h_stub4_bx123_wrongU", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_wrongU->Sumw2();
-   TH1D* h_stub4_bx123_wrongD = new TH1D("h_stub4_bx123_wrongD", "h_stub4_bx123_wrongD", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_wrongD->Sumw2();
-   TH1D* h_stub4_bx123_neutron = new TH1D("h_stub4_bx123_neutron", "h_stub4_bx123_neutron", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_neutron->Sumw2();
-   TH1D* h_stub4_bx123_fail = new TH1D("h_stub4_bx123_fail", "h_stub4_bx123_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_fail->Sumw2();
-   TH1D* h_stub4_bx123_wrong_fail = new TH1D("h_stub4_bx123_wrong_fail", "h_stub4_bx123_wrong_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_wrong_fail->Sumw2();
-   TH1D* h_stub4_bx123_wrongU_fail = new TH1D("h_stub4_bx123_wrongU_fail", "h_stub4_bx123_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_wrongU_fail->Sumw2();
-   TH1D* h_stub4_bx123_wrongD_fail = new TH1D("h_stub4_bx123_wrongD_fail", "h_stub4_bx123_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx123_wrongD_fail->Sumw2();
+
+   TH1D* h_stub4_bx123 = new TH1D("h_stub4_bx123", "h_stub4_bx123", binnum_bx123, bins_bx123); h_stub4_bx123->Sumw2();
+   TH1D* h_stub4_bx123_wrong = new TH1D("h_stub4_bx123_wrong", "h_stub4_bx123_wrong", binnum_bx123, bins_bx123); h_stub4_bx123_wrong->Sumw2();
+   TH1D* h_stub4_bx123_wrongU = new TH1D("h_stub4_bx123_wrongU", "h_stub4_bx123_wrongU", binnum_bx123, bins_bx123); h_stub4_bx123_wrongU->Sumw2();
+   TH1D* h_stub4_bx123_wrongD = new TH1D("h_stub4_bx123_wrongD", "h_stub4_bx123_wrongD", binnum_bx123, bins_bx123); h_stub4_bx123_wrongD->Sumw2();
+   TH1D* h_stub4_bx123_neutron = new TH1D("h_stub4_bx123_neutron", "h_stub4_bx123_neutron", binnum_bx123, bins_bx123); h_stub4_bx123_neutron->Sumw2();
+   TH1D* h_stub4_bx123_fail = new TH1D("h_stub4_bx123_fail", "h_stub4_bx123_fail", binnum_bx123, bins_bx123); h_stub4_bx123_fail->Sumw2();
+   TH1D* h_stub4_bx123_wrong_fail = new TH1D("h_stub4_bx123_wrong_fail", "h_stub4_bx123_wrong_fail", binnum_bx123, bins_bx123); h_stub4_bx123_wrong_fail->Sumw2();
+   TH1D* h_stub4_bx123_wrongU_fail = new TH1D("h_stub4_bx123_wrongU_fail", "h_stub4_bx123_wrongU_fail", binnum_bx123, bins_bx123); h_stub4_bx123_wrongU_fail->Sumw2();
+   TH1D* h_stub4_bx123_wrongD_fail = new TH1D("h_stub4_bx123_wrongD_fail", "h_stub4_bx123_wrongD_fail", binnum_bx123, bins_bx123); h_stub4_bx123_wrongD_fail->Sumw2();
 
    TH1D* h_stub4_bx124 = new TH1D("h_stub4_bx124", "h_stub4_bx124", binnum_mediumpt, bins_mediumpt); h_stub4_bx124->Sumw2();
    TH1D* h_stub4_bx124_wrong = new TH1D("h_stub4_bx124_wrong", "h_stub4_bx124_wrong", binnum_mediumpt, bins_mediumpt); h_stub4_bx124_wrong->Sumw2();
@@ -199,7 +198,6 @@ int main(int argc, char** argv) {
    TH1D* h_stub4_bx124_wrongU_fail = new TH1D("h_stub4_bx124_wrongU_fail", "h_stub4_bx124_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx124_wrongU_fail->Sumw2();
    TH1D* h_stub4_bx124_wrongD_fail = new TH1D("h_stub4_bx124_wrongD_fail", "h_stub4_bx124_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx124_wrongD_fail->Sumw2();
 
-
    TH1D* h_stub4_bx1122 = new TH1D("h_stub4_bx1122", "h_stub4_bx1122", binnum_highpt, bins_highpt); h_stub4_bx1122->Sumw2();
    TH1D* h_stub4_bx1122_wrong = new TH1D("h_stub4_bx1122_wrong", "h_stub4_bx1122_wrong", binnum_highpt, bins_highpt); h_stub4_bx1122_wrong->Sumw2();
    TH1D* h_stub4_bx1122_wrongU = new TH1D("h_stub4_bx1122_wrongU", "h_stub4_bx1122_wrongU", binnum_highpt, bins_highpt); h_stub4_bx1122_wrongU->Sumw2();
@@ -209,14 +207,14 @@ int main(int argc, char** argv) {
    TH1D* h_stub4_bx1122_wrongU_fail = new TH1D("h_stub4_bx1122_wrongU_fail", "h_stub4_bx1122_wrongU_fail", binnum_highpt, bins_highpt); h_stub4_bx1122_wrongU_fail->Sumw2();
    TH1D* h_stub4_bx1122_wrongD_fail = new TH1D("h_stub4_bx1122_wrongD_fail", "h_stub4_bx1122_wrongD_fail", binnum_highpt, bins_highpt); h_stub4_bx1122_wrongD_fail->Sumw2();
 
-   TH1D* h_stub4_bx1122_2tracks = new TH1D("h_stub4_bx1122_2tracks", "h_stub4_bx1122_2tracks", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks->Sumw2();
-   TH1D* h_stub4_bx1122_2tracks_wrong = new TH1D("h_stub4_bx1122_2tracks_wrong", "h_stub4_bx1122_2tracks_wrong", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks_wrong->Sumw2();
-   TH1D* h_stub4_bx1122_2tracks_wrongU = new TH1D("h_stub4_bx1122_2tracks_wrongU", "h_stub4_bx1122_2tracks_wrongU", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks_wrongU->Sumw2();
-   TH1D* h_stub4_bx1122_2tracks_wrongD = new TH1D("h_stub4_bx1122_2tracks_wrongD", "h_stub4_bx1122_2tracks_wrongD", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks_wrongD->Sumw2();
-   TH1D* h_stub4_bx1122_2tracks_fail = new TH1D("h_stub4_bx1122_2tracks_fail", "h_stub4_bx1122_2tracks_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks_fail->Sumw2();
-   TH1D* h_stub4_bx1122_2tracks_wrong_fail = new TH1D("h_stub4_bx1122_2tracks_wrong_fail", "h_stub4_bx1122_2tracks_wrong_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks_wrong_fail->Sumw2();
-   TH1D* h_stub4_bx1122_2tracks_wrongU_fail = new TH1D("h_stub4_bx1122_2tracks_wrongU_fail", "h_stub4_bx1122_2tracks_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks_wrongU_fail->Sumw2();
-   TH1D* h_stub4_bx1122_2tracks_wrongD_fail = new TH1D("h_stub4_bx1122_2tracks_wrongD_fail", "h_stub4_bx1122_2tracks_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1122_2tracks_wrongD_fail->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks = new TH1D("h_stub4_bx1122_2tracks", "h_stub4_bx1122_2tracks", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks_wrong = new TH1D("h_stub4_bx1122_2tracks_wrong", "h_stub4_bx1122_2tracks_wrong", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks_wrong->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks_wrongU = new TH1D("h_stub4_bx1122_2tracks_wrongU", "h_stub4_bx1122_2tracks_wrongU", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks_wrongU->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks_wrongD = new TH1D("h_stub4_bx1122_2tracks_wrongD", "h_stub4_bx1122_2tracks_wrongD", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks_wrongD->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks_fail = new TH1D("h_stub4_bx1122_2tracks_fail", "h_stub4_bx1122_2tracks_fail", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks_fail->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks_wrong_fail = new TH1D("h_stub4_bx1122_2tracks_wrong_fail", "h_stub4_bx1122_2tracks_wrong_fail", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks_wrong_fail->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks_wrongU_fail = new TH1D("h_stub4_bx1122_2tracks_wrongU_fail", "h_stub4_bx1122_2tracks_wrongU_fail", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks_wrongU_fail->Sumw2();
+   TH1D* h_stub4_bx1122_2tracks_wrongD_fail = new TH1D("h_stub4_bx1122_2tracks_wrongD_fail", "h_stub4_bx1122_2tracks_wrongD_fail", binnum_highpt, bins_highpt); h_stub4_bx1122_2tracks_wrongD_fail->Sumw2();
 
    TH1D* h_stub4_bx1112 = new TH1D("h_stub4_bx1112", "h_stub4_bx1112", binnum_highpt, bins_highpt); h_stub4_bx1112->Sumw2();
    TH1D* h_stub4_bx1112_wrong = new TH1D("h_stub4_bx1112_wrong", "h_stub4_bx1112_wrong", binnum_highpt, bins_highpt); h_stub4_bx1112_wrong->Sumw2();
@@ -245,14 +243,14 @@ int main(int argc, char** argv) {
    TH1D* h_stub4_bx1222_wrongU_fail = new TH1D("h_stub4_bx1222_wrongU_fail", "h_stub4_bx1222_wrongU_fail", binnum_highpt, bins_highpt); h_stub4_bx1222_wrongU_fail->Sumw2();
    TH1D* h_stub4_bx1222_wrongD_fail = new TH1D("h_stub4_bx1222_wrongD_fail", "h_stub4_bx1222_wrongD_fail", binnum_highpt, bins_highpt); h_stub4_bx1222_wrongD_fail->Sumw2();
 
-   TH1D* h_stub4_bx1222_2tracks = new TH1D("h_stub4_bx1222_2tracks", "h_stub4_bx1222_2tracks", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks->Sumw2();
-   TH1D* h_stub4_bx1222_2tracks_wrong = new TH1D("h_stub4_bx1222_2tracks_wrong", "h_stub4_bx1222_2tracks_wrong", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks_wrong->Sumw2();
-   TH1D* h_stub4_bx1222_2tracks_wrongU = new TH1D("h_stub4_bx1222_2tracks_wrongU", "h_stub4_bx1222_2tracks_wrongU", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks_wrongU->Sumw2();
-   TH1D* h_stub4_bx1222_2tracks_wrongD = new TH1D("h_stub4_bx1222_2tracks_wrongD", "h_stub4_bx1222_2tracks_wrongD", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks_wrongD->Sumw2();
-   TH1D* h_stub4_bx1222_2tracks_fail = new TH1D("h_stub4_bx1222_2tracks_fail", "h_stub4_bx1222_2tracks_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks_fail->Sumw2();
-   TH1D* h_stub4_bx1222_2tracks_wrong_fail = new TH1D("h_stub4_bx1222_2tracks_wrong_fail", "h_stub4_bx1222_2tracks_wrong_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks_wrong_fail->Sumw2();
-   TH1D* h_stub4_bx1222_2tracks_wrongU_fail = new TH1D("h_stub4_bx1222_2tracks_wrongU_fail", "h_stub4_bx1222_2tracks_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks_wrongU_fail->Sumw2();
-   TH1D* h_stub4_bx1222_2tracks_wrongD_fail = new TH1D("h_stub4_bx1222_2tracks_wrongD_fail", "h_stub4_bx1222_2tracks_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub4_bx1222_2tracks_wrongD_fail->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks = new TH1D("h_stub4_bx1222_2tracks", "h_stub4_bx1222_2tracks", binnum_merged, bins_merged); h_stub4_bx1222_2tracks->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks_wrong = new TH1D("h_stub4_bx1222_2tracks_wrong", "h_stub4_bx1222_2tracks_wrong", binnum_merged, bins_merged); h_stub4_bx1222_2tracks_wrong->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks_wrongU = new TH1D("h_stub4_bx1222_2tracks_wrongU", "h_stub4_bx1222_2tracks_wrongU", binnum_merged, bins_merged); h_stub4_bx1222_2tracks_wrongU->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks_wrongD = new TH1D("h_stub4_bx1222_2tracks_wrongD", "h_stub4_bx1222_2tracks_wrongD", binnum_merged, bins_merged); h_stub4_bx1222_2tracks_wrongD->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks_fail = new TH1D("h_stub4_bx1222_2tracks_fail", "h_stub4_bx1222_2tracks_fail", binnum_merged, bins_merged); h_stub4_bx1222_2tracks_fail->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks_wrong_fail = new TH1D("h_stub4_bx1222_2tracks_wrong_fail", "h_stub4_bx1222_2tracks_wrong_fail", binnum_merged, bins_merged); h_stub4_bx1222_2tracks_wrong_fail->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks_wrongU_fail = new TH1D("h_stub4_bx1222_2tracks_wrongU_fail", "h_stub4_bx1222_2tracks_wrongU_fail", binnum_merged, bins_merged); h_stub4_bx1222_2tracks_wrongU_fail->Sumw2();
+   TH1D* h_stub4_bx1222_2tracks_wrongD_fail = new TH1D("h_stub4_bx1222_2tracks_wrongD_fail", "h_stub4_bx1222_2tracks_wrongD_fail", binnum_merged, bins_merged); h_stub4_bx1222_2tracks_wrongD_fail->Sumw2();
 
    TH1D* h_stub3_bx112_slow = new TH1D("h_stub3_bx112_slow", "h_stub3_bx112_slow", binnum_highpt, bins_highpt); h_stub3_bx112_slow->Sumw2();
    TH1D* h_stub3_bx112_slow_wrong = new TH1D("h_stub3_bx112_slow_wrong", "h_stub3_bx112_slow_wrong", binnum_highpt, bins_highpt); h_stub3_bx112_slow_wrong->Sumw2();
@@ -281,14 +279,14 @@ int main(int argc, char** argv) {
    TH1D* h_stub3_bx112_fast_wrongU_fail = new TH1D("h_stub3_bx112_fast_wrongU_fail", "h_stub3_bx112_fast_wrongU_fail", binnum_highpt, bins_highpt); h_stub3_bx112_fast_wrongU_fail->Sumw2();
    TH1D* h_stub3_bx112_fast_wrongD_fail = new TH1D("h_stub3_bx112_fast_wrongD_fail", "h_stub3_bx112_fast_wrongD_fail", binnum_highpt, bins_highpt); h_stub3_bx112_fast_wrongD_fail->Sumw2();
 
-   TH1D* h_stub3_bx112_fast_2tracks = new TH1D("h_stub3_bx112_fast_2tracks", "h_stub3_bx112_fast_2tracks", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks->Sumw2();
-   TH1D* h_stub3_bx112_fast_2tracks_wrong = new TH1D("h_stub3_bx112_fast_2tracks_wrong", "h_stub3_bx112_fast_2tracks_wrong", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks_wrong->Sumw2();
-   TH1D* h_stub3_bx112_fast_2tracks_wrongU = new TH1D("h_stub3_bx112_fast_2tracks_wrongU", "h_stub3_bx112_fast_2tracks_wrongU", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks_wrongU->Sumw2();
-   TH1D* h_stub3_bx112_fast_2tracks_wrongD = new TH1D("h_stub3_bx112_fast_2tracks_wrongD", "h_stub3_bx112_fast_2tracks_wrongD", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks_wrongD->Sumw2();
-   TH1D* h_stub3_bx112_fast_2tracks_fail = new TH1D("h_stub3_bx112_fast_2tracks_fail", "h_stub3_bx112_fast_2tracks_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks_fail->Sumw2();
-   TH1D* h_stub3_bx112_fast_2tracks_wrong_fail = new TH1D("h_stub3_bx112_fast_2tracks_wrong_fail", "h_stub3_bx112_fast_2tracks_wrong_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks_wrong_fail->Sumw2();
-   TH1D* h_stub3_bx112_fast_2tracks_wrongU_fail = new TH1D("h_stub3_bx112_fast_2tracks_wrongU_fail", "h_stub3_bx112_fast_2tracks_wrongU_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks_wrongU_fail->Sumw2();
-   TH1D* h_stub3_bx112_fast_2tracks_wrongD_fail = new TH1D("h_stub3_bx112_fast_2tracks_wrongD_fail", "h_stub3_bx112_fast_2tracks_wrongD_fail", binnum_mediumpt, bins_mediumpt); h_stub3_bx112_fast_2tracks_wrongD_fail->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks = new TH1D("h_stub3_bx112_fast_2tracks", "h_stub3_bx112_fast_2tracks", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks_wrong = new TH1D("h_stub3_bx112_fast_2tracks_wrong", "h_stub3_bx112_fast_2tracks_wrong", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks_wrong->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks_wrongU = new TH1D("h_stub3_bx112_fast_2tracks_wrongU", "h_stub3_bx112_fast_2tracks_wrongU", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks_wrongU->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks_wrongD = new TH1D("h_stub3_bx112_fast_2tracks_wrongD", "h_stub3_bx112_fast_2tracks_wrongD", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks_wrongD->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks_fail = new TH1D("h_stub3_bx112_fast_2tracks_fail", "h_stub3_bx112_fast_2tracks_fail", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks_fail->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks_wrong_fail = new TH1D("h_stub3_bx112_fast_2tracks_wrong_fail", "h_stub3_bx112_fast_2tracks_wrong_fail", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks_wrong_fail->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks_wrongU_fail = new TH1D("h_stub3_bx112_fast_2tracks_wrongU_fail", "h_stub3_bx112_fast_2tracks_wrongU_fail", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks_wrongU_fail->Sumw2();
+   TH1D* h_stub3_bx112_fast_2tracks_wrongD_fail = new TH1D("h_stub3_bx112_fast_2tracks_wrongD_fail", "h_stub3_bx112_fast_2tracks_wrongD_fail", binnum_highpt, bins_highpt); h_stub3_bx112_fast_2tracks_wrongD_fail->Sumw2();
 
 
    TH1D* h_stub3_bx122_slow = new TH1D("h_stub3_bx122_slow", "h_stub3_bx122_slow", binnum_highpt, bins_highpt); h_stub3_bx122_slow->Sumw2();
@@ -340,7 +338,8 @@ int main(int argc, char** argv) {
 
    //float lumiweight= (37770.0/15.046) + (5440.0/15.060) + (11470.0/15.048);//recorded
    //    float lumiweight= (40400.0/15.0) + (5820.0/15.0) + (12320.0/15.0); //delivered
-   float lumiweight=3918.0;
+   //float lumiweight=3918.0;
+   float lumiweight=87750.0;
    //float xsweight=1.000 * lumiweight; //20000 gen events
    //if (name=="data_obs") xsweight=1.0;
    static TRandom3 randGen(1234);
@@ -355,51 +354,7 @@ int main(int argc, char** argv) {
    float higherbeta=0.325;
    float centralbeta=0.300;
    float step=0.0125;
-   if (name=="fid0p10"){ centralbeta=0.10; lowerbeta=0.085; higherbeta=0.125;}
-   else if (name=="fid0p15"){ centralbeta=0.15; lowerbeta=0.125; higherbeta=0.175;}
-   else if (name=="fid0p20"){ centralbeta=0.20; lowerbeta=0.175; higherbeta=0.225;}
-   else if (name=="fid0p25"){ centralbeta=0.25; lowerbeta=0.225; higherbeta=0.275;}
-   else if (name=="fid0p30"){ centralbeta=0.30; lowerbeta=0.275; higherbeta=0.325;}
-   else if (name=="fid0p35"){ centralbeta=0.35; lowerbeta=0.325; higherbeta=0.375;}
-   else if (name=="fid0p40"){ centralbeta=0.40; lowerbeta=0.375; higherbeta=0.425;}
-   else if (name=="fid0p45"){ centralbeta=0.45; lowerbeta=0.425; higherbeta=0.475;}
-   else if (name=="fid0p50"){ centralbeta=0.50; lowerbeta=0.475; higherbeta=0.525;}
-   else if (name=="fid0p55"){ centralbeta=0.55; lowerbeta=0.525; higherbeta=0.575;}
-   else if (name=="fid0p60"){ centralbeta=0.60; lowerbeta=0.575; higherbeta=0.625;}
-   else if (name=="fid0p65"){ centralbeta=0.65; lowerbeta=0.625; higherbeta=0.675;}
-   else if (name=="fid0p70"){ centralbeta=0.70; lowerbeta=0.675; higherbeta=0.725;}
-   else if (name=="fid0p75"){ centralbeta=0.75; lowerbeta=0.725; higherbeta=0.775;}
-   else if (name=="fid0p80"){ centralbeta=0.80; lowerbeta=0.775; higherbeta=0.825;}
 
-   if (name=="fid0p100") centralbeta=0.100;
-   else if (name=="fid0p125") centralbeta=0.125;
-   else if (name=="fid0p150") centralbeta=0.150;
-   else if (name=="fid0p175") centralbeta=0.175;
-   else if (name=="fid0p200") centralbeta=0.200;
-   else if (name=="fid0p225") centralbeta=0.225;
-   else if (name=="fid0p250") centralbeta=0.250;
-   else if (name=="fid0p275") centralbeta=0.275;
-   else if (name=="fid0p300") centralbeta=0.300;
-   else if (name=="fid0p325") centralbeta=0.325;
-   else if (name=="fid0p350") centralbeta=0.350;
-   else if (name=="fid0p375") centralbeta=0.375;
-   else if (name=="fid0p400") centralbeta=0.400;
-   else if (name=="fid0p425") centralbeta=0.425;
-   else if (name=="fid0p450") centralbeta=0.450;
-   else if (name=="fid0p475") centralbeta=0.475;
-   else if (name=="fid0p500") centralbeta=0.500;
-   else if (name=="fid0p525") centralbeta=0.525;
-   else if (name=="fid0p550") centralbeta=0.550;
-   else if (name=="fid0p575") centralbeta=0.575;
-   else if (name=="fid0p600") centralbeta=0.600;
-   else if (name=="fid0p625") centralbeta=0.625;
-   else if (name=="fid0p650") centralbeta=0.650;
-   else if (name=="fid0p675") centralbeta=0.675;
-   else if (name=="fid0p700") centralbeta=0.700;
-   else if (name=="fid0p725") centralbeta=0.725;
-   else if (name=="fid0p750") centralbeta=0.750;
-   else if (name=="fid0p775") centralbeta=0.775;
-   else if (name=="fid0p800") centralbeta=0.800;
    
    lowerbeta=centralbeta-step; higherbeta=centralbeta+step;
 
@@ -418,6 +373,9 @@ int main(int argc, char** argv) {
    for (Int_t i = 0; i < nentries_wtn; i++) {
         arbre->GetEntry(i);
         if (i % 100000 == 0) fprintf(stdout, "\r  Processed events: %8d of %8d ", i, nentries_wtn);
+
+        charge1 = (hwK1 >= 0) ? 1 : -1;
+        //charge2 = (hwK2 >= 0) ? 1 : -1;
         fflush(stdout);
 
       //if (name!="data_obs" or is_earlier_colliding) continue; // FIXME keep only noncolliding bunches
@@ -481,18 +439,6 @@ int main(int argc, char** argv) {
       if(nstub1 != 2) h_hwKbefore->Fill(hwK1);
 
       double Kcorr = 0;
-      
-      // //Apply data LUT
-      // if(name == "data_obs"){
-      //    Kcorr = kcorr::correctK(hwK1, phi1, eta1, nstub1);
-      //    pt1 = kcorr::ptLUT_corr(Kcorr, true);
-      // }
-
-      // //Apply simulation LUT
-      // else{
-      //    Kcorr = sim_kcorr::correctK(hwK1, phi1, eta1, nstub1);
-      //    pt1 = sim_kcorr::ptLUT_corr(Kcorr, true);
-      // }
 
       // Muon energy resolution
       double smearFactor1 = randGen.Gaus(1.0, 0.05);
@@ -537,12 +483,12 @@ int main(int argc, char** argv) {
       
       //Tighter dxy cut in continuous space
       if(nstub1 == 3) {
-         if (dxy1>0.3) pass_quality_1=false;
-         if (dxy1>0.3) continue;
+         if (dxy1>0.25) pass_quality_1=false;
+         if (dxy1>0.25) continue;
       }
       if(nstub1 == 4) {
-         if (dxy1>0.3) pass_quality_1=false;
-         if (dxy1>0.3) continue;
+         if (dxy1>0.2) pass_quality_1=false;
+         if (dxy1>0.2) continue;
       }
       
       if (dxy1>1) pass_quality_1=false;
@@ -1185,16 +1131,6 @@ int main(int argc, char** argv) {
     h_cutflow_2BX_2tracks->Write();
     h_2track->Write();
 
-    shape_stub4_bx1234_3120->Write();
-    shape_stub4_bx1234_3201->Write();
-    shape_stub4_bx1234_3102->Write();
-    shape_stub4_bx1234_3012->Write();
-    shape_stub4_bx1234_3021->Write();
-    shape_stub4_bx1234_1230->Write();
-    shape_stub4_bx1234_1320->Write();
-    shape_stub4_bx1234_2130->Write();
-    shape_stub4_bx1234_2310->Write();
-
     h_qual_nstub2->Write();
     h_qual_nstub3->Write();
     h_qual_nstub4->Write();
@@ -1203,12 +1139,6 @@ int main(int argc, char** argv) {
     h_dxy4stubs->Write();
     h_dxy3stubs_wrong->Write();
     h_dxy4stubs_wrong->Write();
-
-   //  h_recobeta->Write();
-   //  h_recobeta_wrong->Write();
-   //  h_recobeta_nonColliding->Write();
-   //  h_genbeta->Write();
-   //  h_genbeta_wrong->Write();
 
 
     h_nstub->Write();
