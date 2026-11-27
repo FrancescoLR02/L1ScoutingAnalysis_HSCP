@@ -1,0 +1,22 @@
+<environment>
+  <bin name="Slow" file="slow.cpp">
+    <use name="CombineHarvester/CombineTools"/>
+    <use name="root"/>
+    <use name="roostats"/>
+    <use name="boost"/>
+  </bin>
+
+  <bin name="SlowVR" file="slowVR.cpp">
+    <use name="CombineHarvester/CombineTools"/>
+    <use name="root"/>
+    <use name="roostats"/>
+    <use name="boost"/>
+  </bin>
+
+  <bin name="SlowPt" file="slowPt.cpp">
+    <use name="CombineHarvester/CombineTools"/>
+    <use name="root"/>
+    <use name="roostats"/>
+    <use name="boost"/>
+  </bin>
+</environment>
